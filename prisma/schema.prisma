@@ -1,0 +1,122 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  schemas   = ["public"]
+}
+
+// ------------------------------------
+// Gig Placer — Prisma Schema
+// ------------------------------------
+
+model User {
+  id                            String          @id @default(uuid())
+  name                          String
+  email                         String          @unique
+  phone                         String?
+  role                          UserRole
+  organizer_verification_status OrganizerStatus @default(pending)
+  created_at                    DateTime        @default(now())
+
+  // Relations
+  gigs                Gig[]                @relation("OrganizerGigs")
+  applications        Application[]
+  reviews_made        OrganizerReviewLog[] @relation("ReviewerRelation")
+  organizerReviewLogs OrganizerReviewLog[]
+
+  @@schema("public")
+  @@map("user")
+}
+
+model Gig {
+  id           String    @id @default(uuid())
+  organizer_id String
+  title        String
+  description  String
+  payment_info String?
+  date_time    DateTime
+  latitude     Float
+  longitude    Float
+  status       GigStatus @default(open)
+  created_at   DateTime  @default(now())
+
+  // Relations
+  organizer    User          @relation("OrganizerGigs", fields: [organizer_id], references: [id], onDelete: Cascade)
+  applications Application[]
+
+  @@schema("public")
+  @@map("gig")
+}
+
+model Application {
+  id            String            @id @default(uuid())
+  gig_id        String
+  freelancer_id String
+  status        ApplicationStatus @default(applied)
+  created_at    DateTime          @default(now())
+
+  // Relations
+  gig        Gig  @relation(fields: [gig_id], references: [id], onDelete: Cascade)
+  freelancer User @relation(fields: [freelancer_id], references: [id], onDelete: Cascade)
+
+  @@unique([gig_id, freelancer_id]) // Prevent duplicate applications
+  @@schema("public")
+  @@map("application")
+}
+
+model OrganizerReviewLog {
+  id           String   @id @default(uuid())
+  organizer_id String
+  reviewed_by  String?
+  status       String
+  reason       String?
+  created_at   DateTime @default(now())
+
+  organizer User  @relation(fields: [organizer_id], references: [id], onDelete: Cascade)
+  reviewer  User? @relation("ReviewerRelation", fields: [reviewed_by], references: [id])
+  @@schema("public")
+  @@map("organizer_review_log")
+}
+
+// ENUMS
+enum UserRole {
+  freelancer
+  organizer
+  admin
+  @@schema("public")
+  @@map("user_role")
+  }
+
+enum OrganizerStatus {
+  pending
+  approved
+  rejected
+  @@schema("public")
+  @@map("organizer_status")
+}
+
+enum GigStatus {
+  open
+  closed
+  @@schema("public")
+  @@map("gig_status")
+}
+
+enum ApplicationStatus {
+  applied
+  accepted
+  rejected
+  @@schema("public")
+  @@map("application_status")
+}
