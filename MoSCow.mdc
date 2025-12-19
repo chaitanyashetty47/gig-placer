@@ -1,0 +1,165 @@
+---
+alwaysApply: true
+---
+
+Here is a **clean MoSCoW breakdown** of all Gig Placer MVP features and future features. This will help with scope clarity for your 4-week build.
+
+---
+
+# ✅ **MoSCoW Prioritization — Gig Placer MVP**
+
+---
+
+# 🟢 **MUST HAVE (MVP scope, absolutely required)**
+
+These are non-negotiable for the platform to function as intended.
+
+## **🔐 User System**
+
+* User Authentication (email/password)
+* Role system: Freelancer, Organizer, Admin
+* User profiles (basic)
+
+## **🛂 Organizer Verification**
+
+* Organizer registers → status defaults to *Pending*
+* Admin dashboard:
+
+  * View organizer requests
+  * Approve / Reject
+* Only approved organizers can post gigs
+
+## **📍 Gig System**
+
+* Gig creation (title, description, date, manual payment info)
+* Gig stores **latitude & longitude**
+* Gig listing (Organizer’s gigs + All gigs)
+
+## **📍 Geolocation Search**
+
+* Freelancer searches gigs:
+
+  * By keyword
+  * **By radius (5 km / 10 km / 25 km etc.)**
+* Results sorted by nearest first
+
+## **🧾 Gig Applications**
+
+* Freelancer can apply
+* Organizer can view applications
+* Application statuses: Applied → Accepted/Rejected
+
+## **🛠️ Admin Dashboard**
+
+* Approve organizer accounts
+* View all gigs
+* View users
+
+## **🚀 Deployment**
+
+* Production deployment (Vercel + Supabase)
+* Basic responsive UI
+
+---
+
+# 🟡 **SHOULD HAVE (valuable but not required for MVP)**
+
+These features improve quality but can be added right after MVP.
+
+## **📱 UX Improvements**
+
+* Map picker for selecting exact gig location
+* Sorting by “Upcoming first”
+* Pagination or infinite scroll for gigs
+
+## **🔔 Notifications (Basic)**
+
+* Email to organizer when a freelancer applies
+* Email to freelancer when organizer accepts/rejects
+
+## **📇 Freelancer Profile Enhancements**
+
+* Add skills/tags
+* Add basic portfolio links
+
+---
+
+# 🔵 **COULD HAVE (if time allows, low dependency)**
+
+Nice additions that don’t block the core workflow.
+
+## **📍 Map View**
+
+* Browse gigs on a map
+* Combine with radius filters visually
+
+## **📄 Application Notes**
+
+* Freelancer can add a short message when applying
+
+## **📸 Organizer Logo / Images**
+
+* Optional image upload for gigs or organizer profile
+
+## **👥 Team Members (Organizer)**
+
+* Organizer can add team members who can also post gigs
+
+---
+
+# 🔴 **WON'T HAVE (Not for MVP, future roadmap)**
+
+Out of scope for MVP but part of long-term vision.
+
+## **💳 Payments**
+
+* Stripe/Razorpay integrated payments
+* Payouts to freelancers
+* Commission model
+
+## **💬 Chat System**
+
+* Real-time messaging
+* Image/file attachments
+
+## **⭐ Ratings & Reviews**
+
+* Freelancer and organizer rating system
+* Review comments
+
+## **🧾 Contracts**
+
+* Auto-generated gig agreements
+* Digital acceptance flow
+
+## **🌐 Advanced Location Features**
+
+* Realtime gig heatmap
+* Follow city/area
+* Freelancers get alerts for specific zones
+
+## **🧠 AI Features**
+
+* Gig auto-suggestion
+* AI skill matching
+* Fraud detection
+
+---
+
+# ⭐ Summary Table (Quick Reference)
+
+| Priority   | Feature Group           | Details                                   |
+| ---------- | ----------------------- | ----------------------------------------- |
+| **MUST**   | Auth + Roles            | Freelancer, Organizer, Admin              |
+| **MUST**   | Organizer Verification  | Admin approves before gig posting         |
+| **MUST**   | Gig Creation            | Title, desc, date, location, payment info |
+| **MUST**   | Geolocation Search      | Radius-based gig discovery                |
+| **MUST**   | Applications            | Apply + Accept/Reject                     |
+| **MUST**   | Admin                   | Manage organizers + gigs                  |
+| **SHOULD** | Email notifications     | Basic updates                             |
+| **SHOULD** | Profile improvements    | Skills, details                           |
+| **COULD**  | Map View                | Visual browsing                           |
+| **WON'T**  | Payments, Chat, Ratings | Phase 2                                   |
+
+---
+

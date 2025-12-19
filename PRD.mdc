@@ -1,0 +1,262 @@
+---
+alwaysApply: true
+---
+Absolutely — here is a **refined, client-ready, polished PRD** that includes **all required sections**, rewritten in a professional format suitable for stakeholders, developers, and designers.
+
+---
+
+# 📘 **PRODUCT REQUIREMENTS DOCUMENT (PRD)**
+
+### **Product Name:** Gig Placer
+
+### **Version:** MVP v1.0
+
+### **Timeline:** 4 Weeks
+
+### **Prepared By:** Chaitanya Shetty
+
+---
+
+# **1. Introduction**
+
+Finding reliable freelancers for events and short-term gigs is difficult — especially when location matters. Organizers often struggle to find professionals who are nearby, available quickly, and capable. Freelancers, on the other hand, have trouble discovering relevant gigs based on proximity.
+
+**Gig Placer** solves this by enabling organizers to create location-based gig listings and freelancers to discover opportunities **within a specific radius (e.g., 5–50 km)**. The platform focuses on trust (organizer verification), accurate geolocation, and fast discovery.
+
+This MVP aims to validate demand and core user workflow with minimal friction.
+
+---
+
+# **2. Objectives & Goals**
+
+### 🎯 **Primary Product Goals**
+
+* Enable organizers to publish gigs with **accurate geolocation**.
+* Allow freelancers to easily **discover gigs within X km** from their current or selected location.
+* Build trust through an **organizer verification system**.
+* Facilitate basic **gig applications** between freelancers and organizers.
+* Provide admins with tools to monitor and approve organizers.
+
+### 🚀 **MVP Outcome**
+
+To validate if:
+
+* Organizers are willing to create gigs.
+* Freelancers actively search/apply for gigs.
+* Geolocation-based matching increases engagement.
+
+Success metrics include gig creation volume, number of applications, and radius-search usage.
+
+---
+
+# **3. Target Users & Roles**
+
+### **1. Freelancers**
+
+Individuals offering services (e.g., photographers, videographers, event staff, technicians)
+
+**They need to:**
+
+* Create a basic profile
+* Browse & search gigs by radius
+* View gig details
+* Apply for gigs
+* Track application status
+
+---
+
+### **2. Organizers**
+
+Event hosts or agencies posting gigs.
+
+**They need to:**
+
+* Register and complete verification
+* Create & manage gigs
+* View freelancer applications
+* Accept or reject applicants
+
+---
+
+### **3. Admin**
+
+Platform owner or backend manager.
+
+**They need to:**
+
+* View and verify organizers
+* Moderate gigs and users
+* Ensure compliance and quality
+
+---
+
+# **4. Core Features (MVP)**
+
+These are the **must-have features** for the initial launch.
+
+### 🔐 **Authentication & Roles**
+
+* Email/password signup
+* Role selection: Freelancer / Organizer
+* Admin role assigned via backend
+
+---
+
+### 🛂 **Organizer Verification**
+
+* Organizer signs up → default: *Pending*
+* Admin approves/rejects
+* Only approved organizers can create gigs
+
+---
+
+### 📍 **Gig Creation**
+
+* Title
+* Description
+* Event date & time
+* Manual payment details (for MVP)
+* Latitude & longitude
+* Status (open/closed)
+
+---
+
+### 🔎 **Radius-Based Gig Search**
+
+Freelancers can filter gigs by:
+
+* Distance (5 km / 10 km / 25 km / 50 km)
+* Keyword
+* Sort by nearest or upcoming
+
+Uses Haversine formula for radius search.
+
+---
+
+### 📝 **Gig Applications**
+
+Freelancer:
+
+* Apply to gigs
+* View status (Applied, Accepted, Rejected)
+
+Organizer:
+
+* View applicants
+* Accept or reject
+
+---
+
+### 🛠️ **Admin Dashboard**
+
+* View organizers
+* Approve/reject organizers
+* View all gigs
+* View all applications
+
+---
+
+### 📱 **Responsive UI**
+
+Mobile-friendly layout for freelancers & organizers.
+
+---
+
+# **5. Future Scope (Not in MVP)**
+
+These features extend the platform beyond core validation.
+
+### 💳 **Payment & Payout System**
+
+* Stripe/Razorpay integration
+* Automatic payouts to freelancers
+* Commission-based earnings
+
+### 💬 **Chat System**
+
+Real-time messaging between freelancer and organizer.
+
+### ⭐ **Ratings & Reviews**
+
+Feedback after gig completion.
+
+### 🌍 **Map-Based Browsing**
+
+Interactive gig map showing nearby gigs visually.
+
+### 🧠 **AI Matchmaking**
+
+Suggest best freelancers for each gig.
+
+### 📅 **Gig Workflow**
+
+Full lifecycle: Posted → Booked → Completed → Paid
+
+---
+
+# **6. User Journey**
+
+## **FREELANCER JOURNEY**
+
+1. Sign up → choose “Freelancer”
+2. Complete basic profile
+3. Open home screen → see gigs
+4. Apply radius filter (e.g., “within 10 km”)
+5. Open gig details
+6. Apply for a gig
+7. Track status (Accepted/Rejected)
+
+---
+
+## **ORGANIZER JOURNEY**
+
+1. Sign up → choose “Organizer”
+2. Submit basic details
+3. Status: Pending (cannot create gigs)
+4. Admin approves
+5. Organizer gains access to “Create Gig”
+6. Fill gig details + location coordinates
+7. Publish gig
+8. View freelancer applications
+9. Accept or reject applicants
+
+---
+
+## **ADMIN JOURNEY**
+
+1. Log in with admin role
+2. View list of organizers
+3. Approve or reject verification requests
+4. View all gigs
+5. View all applications
+6. Take moderation actions if necessary
+
+---
+
+# **7. Tech Stack**
+
+### 📌 **Frontend**
+
+* **Next.js 15**
+* Tailwind CSS
+* Google Maps / Mapbox / Leaflet (for location input)
+
+### 📌 **Backend**
+
+* **Supabase** (Postgres + Auth + Storage if needed)
+* Supabase Row Level Security (RLS)
+* Haversine query for geolocation
+
+### 📌 **Deployment**
+
+* **Vercel** for frontend
+* Supabase hosting for backend & DB
+
+### 📌 **Integrations**
+
+* Map API for fetching lat/lng
+* Email notifications via Supabase or Resend (optional)
+
+---
+
+
